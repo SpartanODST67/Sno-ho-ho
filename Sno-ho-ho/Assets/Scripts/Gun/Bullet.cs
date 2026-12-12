@@ -4,6 +4,7 @@ public class Bullet : MonoBehaviour
 {
     [SerializeField] float speed;
     [SerializeField] float ttl;
+    [SerializeField] ParticleSystem hitParticle;
     Rigidbody2D rb;
 
     void Awake()
@@ -17,7 +18,10 @@ public class Bullet : MonoBehaviour
     {
         if(collision.gameObject.TryGetComponent(out Present present))
         {
-            present.Hit();    
+            present.Hit();
+            GameObject go = Instantiate(hitParticle.gameObject);
+            go.transform.position = transform.position;
+            go.GetComponent<ParticleSystem>().Play();
         }
 
         Die();
