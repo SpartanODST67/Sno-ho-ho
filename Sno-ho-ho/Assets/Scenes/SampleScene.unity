@@ -492,6 +492,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2903c9fb093c6394898cd7b88bae2f51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gun
+  bullet: {fileID: 6543265472827671132, guid: 21eef8394840a774fb8a7eefd0c51a33, type: 3}
+  cooldown: 0.5
 --- !u!4 &1094277283
 Transform:
   m_ObjectHideFlags: 0
