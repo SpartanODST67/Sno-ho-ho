@@ -15,6 +15,11 @@ public class Bullet : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
+        if(collision.gameObject.TryGetComponent(out Present present))
+        {
+            present.Hit();    
+        }
+
         Die();
     }
 

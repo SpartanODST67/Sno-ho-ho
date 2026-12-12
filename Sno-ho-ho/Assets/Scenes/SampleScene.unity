@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 130725689}
   - component: {fileID: 130725688}
   - component: {fileID: 130725690}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Left Santa Boundary
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -268,7 +268,7 @@ Transform:
   m_GameObject: {fileID: 231100870}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 3.75, z: 0}
+  m_LocalPosition: {x: 0, y: 2.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -853,7 +853,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gun
   bullet: {fileID: 6543265472827671132, guid: 21eef8394840a774fb8a7eefd0c51a33, type: 3}
-  cooldown: 0.5
+  cooldown: 0.25
 --- !u!4 &1094277283
 Transform:
   m_ObjectHideFlags: 0
@@ -880,7 +880,7 @@ GameObject:
   - component: {fileID: 1220446243}
   - component: {fileID: 1220446242}
   - component: {fileID: 1220446244}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Right Santa Boundary
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1038,7 +1038,7 @@ BoxCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 383
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -1082,6 +1082,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SantaController
   sprite: {fileID: 813828487}
   speed: 5
+  speedGrowth: 0.5
+  maxSpeed: 20
+  throwCoolDown: 3
+  cooldownDecay: 0.1
+  minThrowCooldown: 0.5
+  presents:
+  - {fileID: 5329793925167122993, guid: 73b04a5043e02e74ab58c1ef035c1677, type: 3}
+  throwStrength: {x: 5, y: 7.5}
 --- !u!1 &1345443678
 GameObject:
   m_ObjectHideFlags: 0

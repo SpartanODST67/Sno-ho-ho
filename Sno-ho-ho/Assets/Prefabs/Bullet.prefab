@@ -139,7 +139,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   speed: 20
-  ttl: 3
+  ttl: 1.5
 --- !u!50 &802192276288167676
 Rigidbody2D:
   serializedVersion: 5
