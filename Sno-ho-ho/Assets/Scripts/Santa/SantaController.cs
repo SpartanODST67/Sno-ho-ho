@@ -48,7 +48,7 @@ public class SantaController : MonoBehaviour
         Rigidbody2D presentBody = newPresent.GetComponent<Rigidbody2D>();
         presentBody.linearVelocity = rb.linearVelocity / 5f;
         presentBody.AddForce(Vector2.up * UnityEngine.Random.Range(throwStrength.x, throwStrength.y), ForceMode2D.Impulse);
-        presentBody.angularVelocity = UnityEngine.Random.Range(throwStrength.x, throwStrength.y);
+        presentBody.angularVelocity = UnityEngine.Random.Range(throwStrength.x, throwStrength.y) * 10;
     }
 
     private void SpeedUp()
