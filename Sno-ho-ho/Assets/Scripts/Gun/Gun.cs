@@ -16,7 +16,9 @@ public class Gun : MonoBehaviour
         go.transform.position = currentPosition;
         
         Bullet newBullet = go.GetComponent<Bullet>();
-        newBullet.Fire(currentPosition, targetPosition);
+        Vector3 dir = targetPosition - currentPosition;
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+        newBullet.Fire(angle);
 
         isOnCooldown = true;
         StartCoroutine(nameof(cooldownCoroutine));

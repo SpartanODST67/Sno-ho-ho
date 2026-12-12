@@ -23,16 +23,9 @@ public class Bullet : MonoBehaviour
         CancelInvoke();
     }
 
-    public void Fire(Vector3 from, Vector3 to)
+    public void Fire(float angle)
     {
-        Debug.Log(Vector3.Angle(from, to));
-
-        Vector3 moveVector = from;
-        moveVector = Vector3.RotateTowards(moveVector, to, 2.0f * Mathf.PI, int.MaxValue);
-        moveVector.z = 0;
-        moveVector = moveVector.normalized;
-        moveVector *= speed;
-        rb.linearVelocity = moveVector;
+        rb.linearVelocity = Quaternion.AngleAxis(angle, Vector3.forward) * (Vector3.right * speed);
     }
 
     private void Die()
