@@ -14,6 +14,7 @@ public class JollyKeeper : MonoBehaviour
         {
             curJolly = value;
             uiElement.UpdateBar(curJolly, maxJolly);
+            if(curJolly >= maxJolly) GameMaster.Instance.EndGame(); 
         }
     }
 

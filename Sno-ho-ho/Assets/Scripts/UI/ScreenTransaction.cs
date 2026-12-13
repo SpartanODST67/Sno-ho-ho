@@ -37,7 +37,7 @@ public class ScreenTransaction : MonoBehaviour
             yield return null;
         }
 
-        rectTransform.position = targetPosition;
+        rectTransform.localPosition = targetPosition;
         callback?.Invoke();
     }
 }

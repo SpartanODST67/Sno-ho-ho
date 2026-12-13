@@ -6,6 +6,7 @@ public class GameMaster : MonoBehaviour
 
     PlayerInput playerInput;
     SantaController santa;
+    EndMenu endMenu;
 
     void Awake()
     {
@@ -35,17 +36,17 @@ public class GameMaster : MonoBehaviour
     public void EndGame()
     {
         FindImportantObjects();
+        ScoreKeeper.Instance.RecordHighScore();
         playerInput.enabled = false;
         santa.enabled = false;
-        ScreenTransaction.Instance.Transition(Vector3.zero, () =>
-        {
-            
-        });
+        endMenu.Enable();
+        ScreenTransaction.Instance.Transition(Vector3.zero);
     }
 
     private void FindImportantObjects()
     {
         playerInput = GameObject.Find("Player Input").GetComponent<PlayerInput>();
-        santa = GameObject.Find("Santa").GetComponent<SantaController>();        
+        santa = GameObject.Find("Santa").GetComponent<SantaController>();   
+        endMenu = GameObject.Find("Game Over Screen").GetComponent<EndMenu>();     
     }
 }
