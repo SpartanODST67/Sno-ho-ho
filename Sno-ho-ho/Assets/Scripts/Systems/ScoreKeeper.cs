@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class ScoreKeeper : MonoBehaviour
 {
+    const string HIGH_SCORE_KEY = "high-score";
     public static ScoreKeeper Instance { get; private set;}
     [SerializeField] TextMeshProUGUI uiText;
 
@@ -30,5 +31,16 @@ public class ScoreKeeper : MonoBehaviour
         Instance = this;
     }
 
+    public int GetHighScore()
+    {
+        if(!PlayerPrefs.HasKey(HIGH_SCORE_KEY)) return 0;
+        return PlayerPrefs.GetInt(HIGH_SCORE_KEY);
+    }
+
+    public void RecordHighScore()
+    {
+        if(GetHighScore() < score)
+            PlayerPrefs.SetInt(HIGH_SCORE_KEY, score);                            
+    }
 
 }

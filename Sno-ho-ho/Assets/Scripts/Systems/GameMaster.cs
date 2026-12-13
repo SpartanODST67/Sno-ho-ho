@@ -19,11 +19,6 @@ public class GameMaster : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    void Start()
-    {
-        StartGame();
-    }
-
     public void StartGame()
     {
         FindImportantObjects();
