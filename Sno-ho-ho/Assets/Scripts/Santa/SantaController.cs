@@ -12,6 +12,10 @@ public class SantaController : MonoBehaviour
     [SerializeField] float cooldownDecay = .1f;
     [SerializeField] float minThrowCooldown = .5f;
 
+    [SerializeField] Sprite normalSprite;
+    [SerializeField] Sprite throwSprite;
+    [SerializeField] float throwFrames = .1f;
+
     [SerializeField] List<GameObject> presents = new();
     [SerializeField] Vector2 throwStrength;
 
@@ -42,6 +46,8 @@ public class SantaController : MonoBehaviour
 
     private void Throw()
     {
+        CancelInvoke(nameof(ResetSprite));
+
         GameObject newPresent = Instantiate(presents[UnityEngine.Random.Range(0, presents.Count)]);
         newPresent.transform.position = transform.position;
 
@@ -49,6 +55,9 @@ public class SantaController : MonoBehaviour
         presentBody.linearVelocity = rb.linearVelocity / 5f;
         presentBody.AddForce(Vector2.up * UnityEngine.Random.Range(throwStrength.x, throwStrength.y), ForceMode2D.Impulse);
         presentBody.angularVelocity = UnityEngine.Random.Range(throwStrength.x, throwStrength.y) * 10;
+    
+        sprite.sprite = throwSprite;
+        Invoke(nameof(ResetSprite), throwFrames);
     }
 
     private void SpeedUp()
@@ -67,6 +76,11 @@ public class SantaController : MonoBehaviour
     public void Flip()
     {
         rb.linearVelocity = -rb.linearVelocity;
-        sprite.flipY = !sprite.flipY;
+        sprite.flipX = !sprite.flipX;
+    }
+
+    private void ResetSprite()
+    {
+        sprite.sprite = normalSprite;
     }
 }
