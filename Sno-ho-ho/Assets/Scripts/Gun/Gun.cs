@@ -5,6 +5,7 @@ public class Gun : MonoBehaviour
 {
     [SerializeField] GameObject bullet;
     [SerializeField] float cooldown = .5f;
+    [SerializeField] Animator animator;
     bool isOnCooldown = false;
 
     public void Fire(Vector2 targetPosition)
@@ -20,6 +21,8 @@ public class Gun : MonoBehaviour
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         newBullet.Fire(angle);
 
+        animator.SetBool("IsThrowing", true);
+
         isOnCooldown = true;
         StartCoroutine(nameof(cooldownCoroutine));
     }
@@ -27,13 +30,13 @@ public class Gun : MonoBehaviour
     IEnumerator cooldownCoroutine()
     {
         float elapsedTime = 0.0f;
-
         while(elapsedTime < cooldown)
         {
             yield return null;
             elapsedTime += Time.deltaTime;
         }
 
+        animator.SetBool("IsThrowing", false);
         isOnCooldown = false;
     }
 }
