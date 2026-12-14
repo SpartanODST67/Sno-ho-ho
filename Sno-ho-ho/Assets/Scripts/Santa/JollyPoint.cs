@@ -6,6 +6,7 @@ public class JollyPoint : MonoBehaviour
     {
         if(collision.gameObject.TryGetComponent(out Present present)) {
             JollyKeeper.Instance.Jolliness += present.Jolliness;
+            present.ScoreFX();
             Destroy(present.gameObject);
         }
     }

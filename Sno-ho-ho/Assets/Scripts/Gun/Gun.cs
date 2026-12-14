@@ -6,6 +6,7 @@ public class Gun : MonoBehaviour
     [SerializeField] GameObject bullet;
     [SerializeField] float cooldown = .5f;
     [SerializeField] Animator animator;
+    [SerializeField] PitchShiftedAudio shiftedAudio;
     bool isOnCooldown = false;
 
     public void Fire(Vector2 targetPosition)
@@ -21,6 +22,7 @@ public class Gun : MonoBehaviour
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         newBullet.Fire(angle);
 
+        shiftedAudio.Play();
         animator.SetBool("IsThrowing", true);
 
         isOnCooldown = true;

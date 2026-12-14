@@ -48,6 +48,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Presents
   hitParticle: {fileID: 5534855812006727258, guid: f3c7b250553ac8e4cb900a4cb0f6d94b, type: 3}
+  hitSound: {fileID: 5429054364682371458, guid: 3e516779ef48db644936e0457e59fab5, type: 3}
+  scoreParticle: {fileID: 4495654825663402144, guid: 7433b11af4e535442b539338ed613718, type: 3}
+  scoreSound: {fileID: 3532970659332956811, guid: fc0ff783783a3a24391c499a4f8d8b7a, type: 3}
   score: 10
   jolliness: 10
 --- !u!61 &3041003100466959689
